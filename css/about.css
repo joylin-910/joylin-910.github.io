@@ -1,0 +1,125 @@
+/* ===== About page only ===== */
+[data-page="about"] { --read: 860px; }
+[data-page="about"] main > section:not(.hero) > .wrap, [data-page="about"] .site-footer .wrap { max-width: calc(var(--read) + 2 * var(--side)); }
+
+/* ---- Introduction: text on the left, photo in a soft shape on the right ---- */
+.me { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 31vw, 440px); gap: 64px; align-items: center; }
+.me-text { display: grid; gap: 20px; }
+.me h1 { margin: 0 0 14px; font-style: italic; font-size: 64px; line-height: 1.05; color: var(--denim); }
+.me .btns { margin-top: 10px; }
+.me-pic { margin: -34px -20px -34px 0; }
+.me-pic svg { display: block; width: 100%; height: auto; overflow: visible; }
+.me-pic .behind { fill: var(--wish); } /* a second sheet behind the photo, like the tabs */
+
+/* ---- Philosophy: a quote on its own, between the introduction and Core Skills ---- */
+[data-page="about"] .hero { padding-bottom: 104px; }
+.belief { padding: 0 0 150px; text-align: center; }
+.belief h2 { margin: 0; font: 400 15px/1.5 var(--sans); color: #768ea0; } /* the grey blue of the upcoming items in the timeline */
+.belief blockquote { position: relative; margin: 0; padding: 14px 96px 22px; }
+.belief p { margin: 0 auto; max-width: none; font: italic 400 38px/1.3 var(--serif); color: var(--denim); text-wrap: balance; font-variation-settings: "SOFT" 100, "WONK" 0; }
+@media (min-width: 761px) { .belief p span { display: block; } } /* a shorter line, then a longer one */
+.belief svg { position: absolute; left: 24px; top: 0; width: 50px; fill: #cce5f7; }
+.belief p + svg { left: auto; right: 24px; top: auto; bottom: 0; transform: rotate(180deg); }
+
+/* ---- Core Skills: what I do on the left, tools on the right ---- */
+.sk > div { display: grid; grid-template-columns: 186px minmax(0, 1fr) 330px; gap: 0 34px; padding: 26px 0; border-top: 1px solid #c3d5e8; align-items: start; }
+.sk .hd { border: 0; padding: 0 0 12px; font-size: 14.5px; color: var(--mute); }
+.sk h3 { font-size: 21px; }
+.sk p { line-height: 1.6; }
+.tools { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; }
+.tools li { margin: 0; display: grid; justify-items: center; align-content: start; gap: 6px; font-size: 13px; line-height: 1.2; color: var(--mute); }
+.tools img { width: 32px; height: 32px; object-fit: contain; }
+
+/* ---- Timeline: small folders on the left, the line in the middle ---- */
+/* --at: from the top of the words to the middle of the title, where the dot stands */
+.path { --gap: 70px; --dot: 16px; --at: 43px; list-style: none; max-width: 640px; margin: 0 auto; padding: 0; display: grid; gap: var(--gap); }
+.path li { position: relative; margin: 0; display: grid; grid-template-columns: 142px var(--dot) minmax(0, 1fr); gap: 0 34px; align-items: start; }
+.path .small { --at: 41px; }
+.path li::before { content: ""; position: absolute; left: calc(142px + 34px + var(--dot) / 2 - 1px); top: calc(var(--gap) / -2); bottom: calc(var(--gap) / -2); width: 2px; background: #8dbbe2; }
+.path li:first-child::before { top: var(--at); }
+.path li:last-child::before { bottom: auto; height: calc(var(--gap) / 2 + var(--at)); }
+.dot { position: relative; justify-self: center; margin-top: calc(var(--at) - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--bg); }
+.path .small .dot { margin-top: calc(var(--at) - 6px); width: 12px; height: 12px; }
+.path .soon .dot { background: var(--bg); border: 2px solid var(--denim); }
+.mini { position: relative; width: 138px; height: 104px; --c: var(--blue); }
+.mini.y { --c: var(--yellow); } .mini.p { --c: var(--pink); }
+.mini i { position: absolute; display: block; font-style: normal; }
+.mini .note { left: 13px; right: 9px; top: 0; height: 72px; padding-top: 10px; border-radius: 5px; background: #fff; box-shadow: var(--paper); transform: rotate(-4deg); text-align: center; font: 575 17px/1 var(--serif); white-space: nowrap; }
+.mini.p .note { transform: rotate(3deg); }
+.mini .tab { left: 0; bottom: 60px; width: 52px; height: 13px; border-radius: 7px 7px 0 0; background: var(--c); }
+.mini .body { inset: auto 0 0; height: 61px; border-radius: 0 9px 9px 9px; background: var(--c); }
+.slip { justify-self: end; margin: calc(var(--at) - 19px) 8px 0 0; padding: 11px 15px; border-radius: 5px; background: #fff; box-shadow: var(--paper); transform: rotate(3deg); font: 575 15px/1 var(--serif); font-style: normal; }
+/* not started yet: lighter. When one begins, take "soon" off its <li> in about.html and it turns dark like the others */
+.path .soon :is(h4, .slip) { color: #768ea0; }
+.path .soon p { color: #859bab; }
+.path .soon .yr { color: var(--denim); }
+.path .yr { margin-bottom: 4px; font-size: 15px; font-weight: 500; color: var(--accent); }
+.path h3 { margin-bottom: 8px; }
+.path h4 { margin: 0 0 3px; }
+.path .words p:not(.yr) { font-size: 16px; }
+.path b { font-weight: 600; }
+.path p + p:not(.yr) { margin-top: 4px; }
+
+/* The line grows down with the scroll (js/main.js adds "grow" to the list and "in" to each item the line has reached) */
+@media screen {
+  .grow { --spring: cubic-bezier(.3, 1.7, .5, 1); --soft: cubic-bezier(.2, .8, .3, 1); }
+  .grow li::before { clip-path: inset(0 0 calc(100% - var(--cut, 0px)) 0); }
+  .grow .dot { transition: transform .45s var(--spring); }
+  .grow .words { transition: opacity .5s .1s, transform .6s var(--soft) .1s; }
+  .grow .mini { transition: opacity .3s .05s, transform .5s var(--soft) .05s; }
+  .grow .mini .note { transition: transform .6s var(--spring) .28s; } /* the paper pops out of the folder last */
+  .grow .slip { transition: opacity .3s .1s, transform .55s var(--spring) .1s; }
+  .grow li:not(.in) .dot { transform: scale(0); }
+  .grow li:not(.in) .words { opacity: 0; transform: translateY(18px); }
+  .grow li:not(.in) .mini { opacity: 0; transform: translateY(16px); }
+  .grow li:not(.in) .mini .note { transform: translateY(30px); }
+  .grow li:not(.in) .slip { opacity: 0; transform: translateY(12px) rotate(-7deg) scale(.7); }
+}
+
+/* ---- Beyond Work: three equal columns ---- */
+.off { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.off img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 14px; }
+.off h3 { font-size: 19px; margin-bottom: 4px; color: var(--denim); }
+.off p { font-size: 14px; line-height: 1.5; color: var(--mute); }
+
+@media (max-width: 1000px) {
+  .me { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; }
+  .sk .hd { display: none; }
+  .sk > div { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .sk > .hd + div { border-top: 0; padding-top: 0; }
+  .tools { display: flex; flex-wrap: wrap; gap: 16px 22px; margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  /* phone: the photo becomes a small circle beside the name */
+  .me { grid-template-columns: auto minmax(0, 1fr); gap: 20px 16px; }
+  .me-text { display: contents; }
+  .me-text > * { grid-column: 1 / -1; }
+  .me-text > h1 { grid-area: 1 / 1; align-self: center; margin: 0; font-size: min(74px, 18.6vw); white-space: nowrap; } /* as tall as the photo beside it */
+  .me-pic { grid-area: 1 / 2; width: 72px; margin: 0; align-self: center; }
+  .me-pic svg { border-radius: 50%; overflow: hidden; } .me-pic .behind { display: none; }
+  .me-pic image { clip-path: none; transform: scale(1.25); transform-origin: 50px 46px; }
+  /* phone: a smaller folder above the words; the dot stays beside the title, close to it */
+  .path { --gap: 52px; --top: 81px; }
+  .path .small { --top: 41px; } .path .bare { --top: 0px; }
+  .path li { grid-template-columns: var(--dot) minmax(0, 1fr); gap: 0 14px; }
+  .path li::before { left: calc(var(--dot) / 2 - 1px); }
+  .path li:first-child::before { top: calc(var(--top) + var(--at)); }
+  .path :is(.mini, .slip) { grid-area: 1 / 2; justify-self: start; }
+  .path .mini { zoom: .66; margin-bottom: 18px; }
+  .path .slip { margin: 0 0 10px; padding: 8px 12px; font-size: 14px; }
+  .path .dot { grid-area: 2 / 1; } .path .words { grid-area: 2 / 2; }
+  /* tools: logos only, but screen readers still get the names; .keep shows its name */
+  .tools li:not(.keep) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tools { gap: 14px; align-items: start; } .tools img { width: 30px; height: 30px; }
+  [data-page="about"] .hero { padding-bottom: 80px; }
+  .belief { padding-bottom: 112px; } .belief h2 { font-size: 14px; }
+  .belief blockquote { padding: 40px 0 44px; } .belief p { font-size: 27px; }
+  .belief svg { left: 0; top: 6px; width: 34px; } .belief p + svg { right: 0; bottom: 4px; }
+  .off { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (min-width: 1001px) { .sk .hd span:last-child { padding-left: 12px; } }
+[data-page="about"] .layer.soft { padding-bottom: 84px; }
+/* Beyond Work is the last sheet: its colour runs on until the Let's Connect folder */
+[data-page="about"] .site-footer { margin-top: 0; }
+[data-page="about"] .layer.beyond { padding-bottom: 176px; }
+@media (max-width: 760px) { [data-page="about"] .layer.beyond { padding-bottom: 136px; } }

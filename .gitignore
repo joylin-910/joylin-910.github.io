@@ -1,0 +1,8 @@
+# 只留在電腦裡、不放上網的東西
+CLAUDE.md
+.claude/
+.agents/
+skills-lock.json
+.DS_Store
+# 網頁沒有用到的原圖
+images/about/joy.webp

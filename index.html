@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joy Lin — Learning Experience Design Portfolio</title>
+  <meta name="claude:search" content="Personal portfolio website of a learning experience design graduate student. Visitors browse featured case studies and smaller projects, then read about her background and contact details. Bright, light layout with baby blue and soft butter tones where each project is a paper folder.">
+  <meta name="description" content="Portfolio of Joy (Chih-Yi) Lin, a learning experience design graduate student at the University of Michigan.">
+  <link rel="icon" href="images/icon/star.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="images/icon/star-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/icon/star-180.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/deco.css">
+  <link rel="stylesheet" href="css/folders.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script src="js/moves.js"></script>
+  <link rel="expect" href="#page-end" blocking="render"> <!-- first shown when complete, so nothing flashes -->
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <svg class="cut-star at-left" viewBox="0 0 100 100" aria-hidden="true"><path d="M43.1 2.3L60.6 35.0L99.5 27.6L74.5 58.0L88.1 97.7L50.5 77.0L14.9 96.7L24.7 61.5L0.5 38.8L33.3 36.6Z"/></svg>
+      <svg class="cut-star at-right" viewBox="0 0 100 100" aria-hidden="true"><path d="M43.1 2.3L60.6 35.0L99.5 27.6L74.5 58.0L88.1 97.7L50.5 77.0L14.9 96.7L24.7 61.5L0.5 38.8L33.3 36.6Z"/></svg>
+      <div class="wrap">
+        <h1><em>Hi, I'm Joy!</em> I design <span class="pen">learning<svg viewBox="0 0 150 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9C42 3 104 2 147 5C116 6 84 9 60 14"/></svg></span> experiences that make useful information approachable and fun!</h1>
+        <p class="lead">With my background in marketing and language education, I care about what makes people want to learn. I enjoy exploring different formats to make content clear and engaging.</p>
+        <div class="btns">
+          <a class="btn" href="#featured-projects">View my work</a>
+          <a class="btn secondary opens" href="about.html">About Me<svg class="grows" viewBox="0 0 18 12" aria-hidden="true"><path class="line" d="M2 6h13.6"/><path class="tip" d="M16 6 11.500 1.500M16 6l-4.500 4.500"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet sheet-1" id="featured-projects" data-tab="left">
+      <div class="wrap">
+        <h2>Featured Projects</h2>
+        <div class="featured" id="featured"></div>
+      </div>
+    </section>
+
+    <section class="sheet sheet-2" data-tab="right">
+      <div class="wrap">
+        <h2><a href="work.html">More Projects</a></h2>
+        <div class="grid" id="more"></div>
+        <p class="see-all"><a class="btn" href="work.html">See all work<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.500 4.500"/></svg></a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/lenis.min.js"></script>
+  <script src="js/motion.js"></script>
+  <i id="page-end" hidden></i>
+</body>
+</html>

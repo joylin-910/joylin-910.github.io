@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" style="--key: #35709f">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redesigning a Campus Museum Self-Guide — Joy Lin</title>
+  <meta name="claude:search" content="Case study page for a course project redesigning a campus museum's printed self-guide for visitors without an art background: what three existing brochures were missing, how they became one trifold, and a four-step way to look at any artwork.">
+  <link rel="icon" href="../images/icon/star.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../images/icon/star-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../images/icon/star-180.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/deco.css">
+  <link rel="stylesheet" href="../css/folders.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <script src="../js/moves.js"></script>
+  <link rel="expect" href="#page-end" blocking="render"> <!-- first shown when complete, so nothing flashes -->
+</head>
+<body data-page="work" data-root="../">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="case-head">
+      <div class="wrap">
+        <a class="btn small back" href="../work.html"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg>All work</a>
+        <div class="case-top has-scene">
+        <div>
+        <h1>Redesigning a Campus Museum Self-Guide</h1>
+        <p class="lead">Helping visitors without an art background look at and connect with art on their own</p>
+        </div>
+        <img class="scene" style="--scene: .7" src="../images/umma/hero.webp" width="1155" height="1018" alt="The redesigned self-guide trifold standing open, showing the How to Look at Art page and the cover">
+        </div>
+        <div class="facts">
+          <div>
+            <h2>My Role</h2>
+            <p>Researcher &amp; Designer<br>(individual course project)</p>
+            <p class="fine">Course project. Not an official UMMA publication.</p>
+          </div>
+          <div>
+            <h2>Tools Used</h2>
+            <p>Canva</p>
+          </div>
+          <div>
+            <h2>Target Audience</h2>
+            <p>Museum visitors without an art background</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="layer soft">
+      <div class="wrap prose">
+        <h2 class="ear">Overview</h2>
+        <p>The University of Michigan Museum of Art (UMMA) is a free campus museum open to students and the public. It offers rich tours and programs, but visitors who explore on their own have less support. For them, brochures play an important role in guiding the visit.</p>
+        <p>This project started with one question:</p>
+        <p class="question">How do visitors without an art background learn to look at and connect with art on their own, and how do UMMA's materials support this?</p>
+      </div>
+    </section>
+
+    <section class="layer">
+      <div class="wrap prose">
+        <h2 class="ear">Research</h2>
+        <p>I visited UMMA from the perspective of a visitor without an art background, analyzed its three museum-wide brochures, reviewed its online self-guided resources, and spoke briefly with front-desk staff.</p>
+        <div class="table-wrap">
+          <table class="data stacks">
+            <thead><tr><th scope="col">Brochure</th><th scope="col">What it covers</th><th scope="col">What's missing</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Museum Map</th><td data-label="What it covers">Floor plan, galleries, facilities, and 8 highlighted works</td><td data-label="What's missing">Shows where to go, not how to look</td></tr>
+              <tr><th scope="row">Self-guided Gallery Activity</th><td data-label="What it covers">Short intros to 4 exhibitions, with reflection questions</td><td data-label="What's missing">No map; questions only fit those exhibitions</td></tr>
+              <tr><th scope="row">Fall 2026 Season</th><td data-label="What it covers">Tours, artist talks, and events</td><td data-label="What's missing">Not made for use during a visit</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Wall labels also give facts about each work, but rarely invite visitors to make their own observations.</p>
+        <figure class="poster-fig"><a class="enlarge wide" href="../images/umma/poster.webp"><img src="../images/umma/poster-small.webp" width="1000" height="750" alt="Research poster: introduction, methods, results, design proposal, limitations, conclusion, and references" loading="lazy"></a><figcaption>Research poster with the full analysis, theory, and references. Click to enlarge.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="layer soft">
+      <div class="wrap prose museum-changes">
+        <h2 class="ear">What I Changed</h2>
+        <h3>Three Brochures Combined into One</h3>
+        <p>The map, highlights, exhibitions, and visitor information are now in a single trifold.</p>
+        <!-- Three brochures on the left, both sides of the new trifold on the right, drawn in the trifold's own layout -->
+        <div class="merge">
+          <div class="merge-side">
+            <p class="merge-title">Before: three brochures</p>
+            <ul class="old">
+              <li>Museum Map</li>
+              <li>Self-guided Gallery Activity</li>
+              <li>Fall 2026 Season</li>
+            </ul>
+          </div>
+          <i class="merge-line" aria-hidden="true"></i>
+          <div class="merge-side">
+            <p class="merge-title">After: one trifold</p>
+            <div class="new">
+              <div><p class="meta">Outside</p><ul class="tri outside"><li class="key">How to Look at Art</li><li>Visitor information</li><li>Cover</li></ul></div>
+              <div><p class="meta">Inside</p><ul class="tri inside"><li>Highlights</li><li>Exhibitions</li><li>Museum map</li></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- the title, the sentence and the brochure page stay in place while the four steps scroll -->
+        <div class="look">
+          <div class="look-pin">
+            <h3>How to Look at Art</h3>
+            <p>I developed four steps and connected each one to a learning theory, so visitors can start from what they see and end with a personal connection.</p>
+            <figure><img src="../images/umma/how-to-look.jpg" width="800" height="1852" alt="The How to Look at Art page of the trifold, with four steps: Look, Why, Read, and Connect" loading="lazy"></figure>
+          </div>
+          <ol class="look-steps">
+            <li><h4><span>Look</span> What do you see?</h4><p>Visitors start with what they notice, and anything counts.</p>
+              <p class="theory"><b>Having wonderful ideas (Duckworth)</b> Create occasions for learners to form their own ideas without judging them.</p>
+            </li>
+            <li><h4><span>Why</span> What makes you say that?</h4><p>A follow-up question sends them back to the artwork to find what gave them that impression.</p>
+              <p class="theory"><b>Reasoning with evidence (Kuhn, in Bjorklund)</b> Asking “How do you know?” can help people look for evidence, not only rely on what they already believe.</p>
+            </li>
+            <li><h4><span>Read</span> Now read the label.<br>Does knowing that change what you saw?</h4><p>The label comes after their own ideas, so they can compare the two.</p>
+              <p class="theory"><b>Assimilation and accommodation (Piaget)</b> People fit new information into what they already think, or change their thinking.</p>
+              <p class="theory"><b>Problem-posing vs. banking education (Freire)</b> In banking education, learners only receive information. Here, visitors think first, then read the label with their own ideas and questions in mind.</p>
+            </li>
+            <li><h4><span>Connect</span> This work reminds you of...</h4><p>Visitors relate the work to something in their own lives.</p>
+              <p class="theory"><b>Personal identification (Papert)</b> Something new is easier to learn, and means more, when people can connect it to what they already know and care about.</p>
+            </li>
+          </ol>
+        </div>
+        <p class="look-why">Background information can feel distant when visitors don’t see what it has to do with them. <strong>With their own ideas first, they can read the label with something they are already curious about.</strong> I hope this helps people without an art background approach art with a more meaningful connection.</p>
+
+        <h3>Usable with Any Artwork</h3>
+        <p>The steps are not tied to one exhibition. Visitors can use them with any artwork, and take them to the next museum.</p>
+      </div>
+    </section>
+
+    <section class="layer">
+      <div class="wrap prose">
+        <h2 class="ear">Reflection</h2>
+        <ul class="reflect">
+          <li>This project changed how I see the role of a learning designer: not only delivering knowledge, but also guiding learners and giving them space to grow.</li>
+          <li>The next step is to test the guide with visitors in the galleries, and to explore how paper and digital formats support looking at art differently.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/lenis.min.js"></script>
+  <script src="../js/motion.js"></script>
+  <i id="page-end" hidden></i>
+</body>
+</html>

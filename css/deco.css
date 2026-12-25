@@ -1,0 +1,119 @@
+/* ===== Light decoration: folder layers, folders that open, one or two cut-out stars ===== */
+:root { --wish: #dcf09a; /* light yellow-green: the small stars, and the About Me button on hover */ --bg: #fff; --cream: #e9f2fb; --sky: #e9f2fb; }
+.sheet-2 { --sheet: var(--bg); padding-bottom: 24px; }
+.skills, .skills div { border-color: #cbdcee; }
+
+/* stars: cut by hand, so no two points are the same. Few and large, always in a spot without text */
+.star { position: absolute; width: var(--w); aspect-ratio: 1; rotate: var(--r); background: #cce5f7; pointer-events: none; -webkit-mask: var(--cut) center / contain no-repeat; mask: var(--cut) center / contain no-repeat; }
+/* Home and About: a small star at the left edge and a large one at the right edge, both partly outside the screen */
+:is([data-page="home"], [data-page="about"]) .hero { position: relative; overflow-x: clip; }
+.at-left { --w: 92px; --r: 12deg; top: 128px; left: calc(min(76px, var(--side) - 40px) - var(--w)); }
+.at-right { --w: 224px; --r: -9deg; top: 350px; right: -66px; }
+[data-page="home"] .at-right { --w: 231px; top: 340px; right: -62px; }
+[data-page="home"] .at-left { --w: 114px; left: calc(min(76px, var(--side) - 40px) - var(--w) + 66px); }
+@media (max-width: 1000px) { .at-right { --w: 150px; top: 400px; right: -48px; } [data-page="home"] .at-right { --w: 150px; top: 44px; right: -48px; } }
+@media (max-width: 760px) { .at-left { display: none; } .at-right { --w: 100px; top: auto; bottom: 84px; right: -30px; } [data-page="home"] .at-right { --w: 88px; top: 4px; right: -34px; } }
+/* on project pages: beside the picture, partly outside the screen */
+.case-head { position: relative; overflow-x: clip; }
+.star.edge { --w: 210px; --r: 14deg; top: 236px; right: min(var(--w) * -.36, var(--side) - 18px - var(--w)); background: var(--wish); }
+/* Home, first screen: everything on the middle line */
+[data-page="home"] .hero .wrap { text-align: center; }
+@media (min-width: 761px) { /* "Hi, I'm Joy!" stands about half-way between the menu and the next line, a little closer to the line (80 and 52px, measured on the letters themselves) */
+  [data-page="home"] .hero { padding-top: 58px; } [data-page="home"] .hero h1 em { margin-bottom: 53px; }
+  [data-page="home"] .hero h1 { line-height: 1.3; margin-bottom: 20px; } [data-page="home"] .hero .lead { line-height: 1.55; margin-bottom: 30px; } }
+@media (max-width: 760px) { [data-page="home"] .hero { padding-top: 44px; } [data-page="home"] .hero h1 em { margin-bottom: 40px; } [data-page="home"] .cut-star { display: none; } }
+[data-page="home"] .hero :is(h1, .lead) { margin-inline: auto; }
+[data-page="home"] .hero h1 { max-width: 21em; }
+[data-page="home"] .hero .btns { justify-content: center; }
+@media (max-width: 900px) { .star.edge { --w: 104px; top: 10px; right: -40px; } }
+@media (max-width: 480px) { .star.edge { --w: 92px; top: 6px; right: -34px; } }
+.star.a { --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M43.1 2.3L60.6 35.0L99.5 27.6L74.5 58.0L88.1 97.7L50.5 77.0L14.9 96.7L24.7 61.5L0.5 38.8L33.3 36.6Z'/%3E%3C/svg%3E"); }
+.star.b { --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M58.9 0.5L63.9 33.8L96.7 49.9L66.7 62.8L67.3 99.5L40.6 74.9L3.9 83.5L23.2 53.6L3.3 21.1L37.6 29.4Z'/%3E%3C/svg%3E"); }
+.star.y { background: var(--wish); }
+
+/* ---- Folder tab with sloping shoulders; it takes the colour of the layer it belongs to ---- */
+.ear { position: relative; z-index: 0; display: inline-block; width: max-content; max-width: 100%; padding: 15px 14px 9px !important; margin: 0 0 0 -14px !important; background: none !important; border-radius: 0 !important; }
+.ear::before { content: ""; position: absolute; z-index: -1; inset: 0 -44px -1px; background: var(--sheet, var(--bg));
+  --l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100C22 100 30 92 40 76L66 26C76 8 86 0 100 0V100Z'/%3E%3C/svg%3E");
+  --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 100C78 100 70 92 60 76L34 26C24 8 14 0 0 0V100Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--l) left / 50px 100% no-repeat, var(--m) right / 50px 100% no-repeat, linear-gradient(#000 0 0) center / calc(100% - 98px) 100% no-repeat;
+  mask: var(--l) left / 50px 100% no-repeat, var(--m) right / 50px 100% no-repeat, linear-gradient(#000 0 0) center / calc(100% - 98px) 100% no-repeat; }
+.layer { position: relative; isolation: isolate; --sheet: var(--bg); background: none; padding: 40px 0 150px; }
+.layer.soft { --sheet: var(--sky); }
+.layer::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); }
+.layer .ear { position: absolute; bottom: 100%; }
+.layer .two-col > div { min-width: 0; }
+/* the tabs sit side by side on the layer's edge, so the two columns must never stack here; phones stack them below 760px */
+@media (min-width: 760.02px) { .layer .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.case-head { padding-bottom: 170px; }
+[data-page="about"] .hero { padding-bottom: 170px; }
+.layer .section-head { margin: 0; }
+.layer .skills { border-top: 0; }
+.layer .skills div:first-child { padding-top: 0; }
+.prose:has(> .ear) > .ear + h3 { margin-top: 0; }
+/* BRAVO: with the heading on the tab, the overview text uses the full width */
+main:has(.phases) .layer .prose { grid-template-columns: minmax(0, 1fr); }
+main:has(.phases) .layer .prose > * { grid-column: 1; }
+
+.sheet { isolation: isolate; background: none; }
+.sheet::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--sheet); }
+
+/* footer: the last folder */
+.site-footer { position: relative; isolation: isolate; --sheet: var(--blue); padding: 72px 0 64px; }
+.site-footer .ear { position: absolute; bottom: 100%; }
+
+/* ---- Project folders: on hover the front, words included, leans open a little to the left; the things inside pop up between front and back ---- */
+.folder { isolation: isolate; padding-top: 38%; }
+.folder .back { position: absolute; z-index: -2; inset: 26px 0 0; border-radius: 0 14px 14px 14px; background: var(--back, #93bfe8); }
+.f-yellow { --back: #ecd98f; } .f-mint { --back: #bdd39d; } .f-pink { --back: #f0b4ce; }
+.pocket { position: relative; flex: 1; display: flex; }
+.lid { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; padding-top: 26px; transform-origin: 100% 100%; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.shape { position: absolute; z-index: 0; inset: 26px 0 0; border-radius: 0 14px 14px 14px; background: var(--f);}
+.folder .tab { position: absolute; left: 0; bottom: calc(100% - 1px); width: 38%; height: 27px; border-radius: 12px 0 0 0; background: var(--f); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 100C78 100 70 92 60 76L34 26C24 8 14 0 0 0V100Z'/%3E%3C/svg%3E"); -webkit-mask: var(--m) right / 34px 100% no-repeat, linear-gradient(#000 0 0) left / calc(100% - 33px) 100% no-repeat; mask: var(--m) right / 34px 100% no-repeat, linear-gradient(#000 0 0) left / calc(100% - 33px) 100% no-repeat; }
+.folder .front { z-index: 1; background: none; }
+a.folder:is(:hover, :focus-visible, .out) .lid { transform: skewX(1.8deg) scaleY(.968); }
+
+@media (max-width: 760px) {
+  .layer { padding: 32px 0 120px; }
+  .case-head, [data-page="about"] .hero { padding-bottom: 130px; }
+  .ear { padding: 13px 8px 8px !important; margin-left: -8px !important; }
+  .ear::before { inset-inline: -26px; -webkit-mask-size: 34px 100%, 34px 100%, calc(100% - 66px) 100%; mask-size: 34px 100%, 34px 100%, calc(100% - 66px) 100%; }
+  .layer .two-col > div + div .ear { position: relative; bottom: auto; padding: 0 !important; margin: 0 0 20px !important; }
+  .layer .two-col > div + div .ear::before { display: none; }
+}
+
+/* ---- Project page opening: the real work on devices, no frame. Well under half the screen wide ---- */
+.scene { display: block; width: 100%; height: auto; max-width: none; filter: var(--object-cut); }
+@media (min-width: 900px) {
+  .case-top.has-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; margin-top: 8px; }
+  .has-scene .scene { width: calc((100% + var(--side) * .5) * var(--scene, .8)); justify-self: end; margin-right: -32px; }
+}
+@media (max-width: 899px) {
+  .case-top.has-scene { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .has-scene .scene { max-width: 420px; }
+}
+.has-scene + .facts { padding-top: 56px; }
+.has-scene .lead { text-wrap: balance; }
+
+/* ---- Case study pages: from Overview down, the text sits in a narrower column in the middle ---- */
+main:has(.case-head) { --read: 860px; }
+@media (min-width: 1001px) {
+  main:has(.case-head) > .layer > .wrap, main:has(.case-head) > .phases,
+  body:has(.case-head) .site-footer .wrap { max-width: calc(var(--read, 860px) + 2 * var(--side)); }
+  /* pictures that need the room may run past the text on both sides */
+  .prose > :is(.tour, .merge) { --wide: min(var(--upto, 1080px), 100vw - 2 * var(--side)); width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); }
+  .prose > .merge { --upto: 860px; }
+  /* the phase line stands in the empty space on the left, under the name in the header, so the content gets the room */
+  .phases { padding-left: calc(var(--side) - min(110px, max(0px, (100vw - 860px) / 2 - var(--side)))); }
+  .prose > .ia-split { width: calc(100% + min(100px, var(--side) * .7)); grid-template-columns: minmax(0, 1fr) minmax(0, 530px); gap: 32px 44px; }
+}
+/* room between a tab and the text below it, and before the last folder */
+.layer { padding-top: 72px; }
+/* every page keeps the same distance before the last folder */
+.site-footer { margin-top: 156px; }
+.phase:last-child { padding-bottom: 150px; }
+#work-grid { padding-bottom: 30px; }
+@media (max-width: 760px) { .layer { padding-top: 52px; } .site-footer { margin-top: 104px; } .phase:last-child { padding-bottom: 120px; } #work-grid { padding-bottom: 0; } }
+[data-page="home"] .site-footer { margin-top: 128px; }
+/* the same star as a drawing, on Home, so that js/motion.js can let a round dot grow into it. */
+.cut-star { position: absolute; width: var(--w); height: var(--w); rotate: var(--r); overflow: visible; pointer-events: none; fill: #cce5f7; } /* where the glow behind the mouse touches a star, the star turns whiter: js/motion.js */

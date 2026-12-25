@@ -1,0 +1,102 @@
+/* ===== Movement (js/motion.js) =====
+   Every page: a tab always comes first, and what lies under it waits for it. The opening is on every page: the title rises, the words float up after it.
+   One beat at a time: things come in fast, then rest. Lines of text rise from behind an edge, a pen line follows, folders arrive one after another and their contents pop up last.
+   Everything plays once. Nothing here applies without JavaScript, or for people who prefer less motion. */
+:root { --up: cubic-bezier(.2, .85, .2, 1); --bounce: cubic-bezier(.3, 1.6, .5, 1); }
+
+/* the pen line under "learning" stays after it is drawn */
+.pen { position: relative; display: inline-block; white-space: nowrap; }
+.pen svg { position: absolute; left: -3%; top: 84%; width: 106%; height: .46em; overflow: visible; fill: none; stroke: var(--wish); stroke-width: 4.5px; stroke-linecap: round; stroke-linejoin: round; z-index: -1; }
+.pen path { vector-effect: non-scaling-stroke; }
+.hero h1 { isolation: isolate; }
+
+/* opening */
+.word { display: inline-block; clip-path: inset(-.2em -.2em -.24em); }
+.word > span { display: inline-block; }
+.moves:not(.cut) :is(.hero, .case-head, .page-head) h1 { visibility: hidden; }
+.moves :is(.hero, .case-head, .page-head) .word > span { transform: translateY(1.35em); }
+.moves :is(.hero, .case-head, .page-head) :is(.lead, .btns, .me-text > p, .facts > div) { opacity: 0; transform: translateY(16px); }
+/* the stars start as round dots and grow their points: js/motion.js draws that */
+.moves:not(.play) :is(.hero, .case-head, .page-head) .cut-star { visibility: hidden; }
+.moves .pen path { stroke-dasharray: 1.4 1.4; stroke-dashoffset: 1.4; }
+.play :is(.hero, .case-head, .page-head) .word > span { transform: none; transition: transform .75s var(--up) calc(var(--line) * 110ms); }
+.play :is(.hero, .case-head, .page-head) :is(.lead, .btns, .me-text > p, .facts > div) { opacity: 1; transform: none; transition: opacity .5s .55s, transform .7s var(--up) .55s; }
+.play :is(.hero, .case-head, .page-head) .btns { transition-delay: .66s; }
+.play .pen path { stroke-dashoffset: 0; transition: stroke-dashoffset .8s cubic-bezier(.6, 0, .3, 1) .85s; }
+
+/* About: the photo and the green shape behind it spring up together */
+.me-pic .pop { transform-origin: 50px 50px; }
+.moves [data-page="about"] .me-pic .pop { transform: scale(0) rotate(-24deg); }
+.play [data-page="about"] .me-pic .pop { transform: none; transition: transform .75s cubic-bezier(.3, 1.45, .5, 1) .3s; }
+.play [data-page="about"] .hero .me-text > p { transition-delay: .4s; } .play [data-page="about"] .hero .me-text > p + p { transition-delay: .5s; }
+
+/* project pages: the facts come one by one, the picture with them */
+.play .case-head .facts > div { transition-delay: calc(.62s + var(--n, 0) * .08s) !important; }
+.play .case-head .facts > div:nth-child(2) { --n: 1; } .play .case-head .facts > div:nth-child(3) { --n: 2; }
+.moves .case-head :is(.scene, .case-hero) { opacity: 0; translate: 0 36px; }
+.play .case-head :is(.scene, .case-hero) { opacity: 1; translate: none; transition: opacity .45s .35s, translate .8s var(--up) .35s; }
+
+/* a tab grows out of its sheet: first the sheet behind, then the front, then the title */
+.wait > .edge svg { transform: translateY(100px); }
+.wait[data-tab] h2, .wait.layer .ear { transform: translateY(40px); clip-path: inset(-10px -24px 32px); }
+.go > .edge svg { transition: transform .6s var(--up); }
+.go > .edge svg + svg { transition-delay: .08s; }
+.go[data-tab] h2, .go.layer .ear { clip-path: inset(-10px -24px -8px); transition: transform .6s var(--up) .16s, clip-path .6s var(--up) .16s; }
+/* a title with a note beside it: the note comes along */
+.wait.layer .ear:has(.ear-note) { clip-path: none; opacity: 0; }
+.go.layer .ear:has(.ear-note) { clip-path: none; transition: transform .6s var(--up) .16s, opacity .3s .16s; }
+
+/* folders: up one after another, then the things inside pop */
+.wait.folder { opacity: 0; transform: translateY(64px); }
+.wait.folder .thing { transform: translateY(30cqw) rotate(0deg); }
+.go.folder { transition: opacity .25s var(--d), transform .6s var(--up) var(--d); }
+.go.folder .thing { transition: transform .55s var(--bounce) calc(var(--d) + .06s + var(--i) * 60ms); }
+
+/* small things: the button, the contact lines */
+.wait.bit { opacity: 0; transform: translateY(28px); }
+.go.bit { transition: opacity .55s var(--d), transform .8s cubic-bezier(.22, .8, .25, 1) var(--d); }
+.wait.bit.flat { transform: none; } /* only fades: a line is measured to this part, so it must not move */
+
+/* smooth scrolling: js/lenis.min.js does it, so the browser's own must step back */
+html.lenis { height: auto; scroll-behavior: auto; }
+
+/* About, Beyond Work: the pictures pop up a little, like the things in the folders */
+.off > .wait.bit { transform: translateY(44px) scale(.94); }
+.off > .go.bit { transition: opacity .3s var(--d), transform .6s cubic-bezier(.3, 1.35, .5, 1) var(--d); }
+
+/* Home and About, the white part at the top: a soft glow behind the words that follows the mouse (js/motion.js). Mostly blue, a little green on one side */
+[data-page="home"] .hero, [data-page="about"] main { position: relative; isolation: isolate; }
+[data-page="about"] main { overflow-x: clip; }
+.glow { position: absolute; z-index: -1; left: -450px; top: -450px; width: 900px; height: 900px; pointer-events: none; opacity: 0; will-change: transform, opacity; /* the box is much larger than the light, and the light fades along a bell curve, so no edge shows */
+  background: radial-gradient(circle 300px at 420px 425px, rgb(150 206 247 / 0.3230) 0%, rgb(150 206 247 / 0.3161) 7%, rgb(150 206 247 / 0.2960) 14%, rgb(150 206 247 / 0.2655) 21%, rgb(150 206 247 / 0.2278) 29%, rgb(150 206 247 / 0.1870) 36%, rgb(150 206 247 / 0.1467) 43%, rgb(150 206 247 / 0.1098) 50%, rgb(150 206 247 / 0.0783) 57%, rgb(150 206 247 / 0.0529) 64%, rgb(150 206 247 / 0.0335) 71%, rgb(150 206 247 / 0.0196) 79%, rgb(150 206 247 / 0.0101) 86%, rgb(150 206 247 / 0.0039) 93%, rgb(150 206 247 / 0.0000) 100%), radial-gradient(circle 230px at 535px 525px, rgb(214 238 140 / 0.2850) 0%, rgb(214 238 140 / 0.2788) 7%, rgb(214 238 140 / 0.2612) 14%, rgb(214 238 140 / 0.2343) 21%, rgb(214 238 140 / 0.2010) 29%, rgb(214 238 140 / 0.1650) 36%, rgb(214 238 140 / 0.1295) 43%, rgb(214 238 140 / 0.0969) 50%, rgb(214 238 140 / 0.0691) 57%, rgb(214 238 140 / 0.0466) 64%, rgb(214 238 140 / 0.0296) 71%, rgb(214 238 140 / 0.0173) 79%, rgb(214 238 140 / 0.0089) 86%, rgb(214 238 140 / 0.0034) 93%, rgb(214 238 140 / 0.0000) 100%); }
+
+/* a very fine grain on the glow, strongest in its middle: it also hides the steps of such a pale gradient */
+.glow::after { content: ""; position: absolute; inset: 0; background: url("../images/icon/grain.png") 0 0 / 128px; opacity: .11; -webkit-mask: radial-gradient(circle 330px at 465px 465px, #000, rgb(0 0 0 / .6) 45%, transparent); mask: radial-gradient(circle 330px at 465px 465px, #000, rgb(0 0 0 / .6) 45%, transparent); }
+
+/* About: the quote comes a little closer under the mouse */
+.belief blockquote p { transition: transform .9s cubic-bezier(.25, .6, .2, 1); will-change: transform; }
+@media (hover: hover) { .belief blockquote:hover p { transform: scale(1.01); } }
+
+/* ===== Changing pages =====
+   The new page is a sheet that slides up over the old one. Going back, the sheet slides down again. The menu stays where it is.
+   Browsers that do not know this yet change pages the ordinary way. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: menu; }
+  ::view-transition-group(*) { animation-duration: .6s; }
+  ::view-transition-group(menu) { z-index: 5; }
+  ::view-transition-old(menu) { display: none; }
+  ::view-transition-new(menu) { animation: none; }
+  ::view-transition { background: #fff; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+  ::view-transition-old(root) { animation: page-under .6s cubic-bezier(.3, .75, .15, 1) both; }
+  /* the sheet begins at the lower edge of the menu and stops exactly there: while it slides, the page paints its white (and the shadow of its edge) only from there down */
+  html[data-turn="on"], html[data-turn="on"] body { background: transparent; }
+  html[data-turn="on"] body::before { content: ""; position: fixed; z-index: -1; inset: 72px 0 0; background: #fff; box-shadow: 0 -1px 10px rgb(26 62 91 / .045); }
+  ::view-transition-new(root) { z-index: 2; animation: page-up .6s cubic-bezier(.3, .75, .15, 1) both; }
+  html[data-turn="back"]::view-transition-old(root) { z-index: 3; clip-path: inset(72px 0 0); animation: page-down .5s cubic-bezier(.5, .05, .3, 1) both; }
+  html[data-turn="back"]::view-transition-new(root) { z-index: 1; animation: none; }
+}
+@keyframes page-up { from { transform: translateY(calc(100vh - 72px)); } }
+@keyframes page-under { to { transform: translateY(-40px); } }
+@keyframes page-down { to { transform: translateY(calc(100vh - 72px)); } }

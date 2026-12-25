@@ -1,0 +1,108 @@
+/* ===== Folders as real things: a back piece, a sheet of paper, a front piece with a tab. Shapes are drawn in js/main.js ===== */
+
+/* ---- Project folders ---- */
+.folder .back, .folder .face { position: absolute; display: block; width: 100%; overflow: visible; }
+/* From back to front: a folder standing higher, a sheet of paper, a second folder, the project pictures (z-index -1), the front piece. */
+.folder { --rise: 34px; }
+.folder .back { z-index: -2; inset: calc(0px - var(--rise)) 0 0; height: calc(100% + var(--rise)); border-radius: 0; background: none; }
+.folder .back .base { fill: var(--back, #93bfe8); }
+.folder .near { inset: -5px 0 0; height: calc(100% + 5px); filter: drop-shadow(0 -1px 3px rgb(var(--shade) / .1)); }
+.folder .near .base { fill: color-mix(in srgb, var(--f) 45%, var(--back, #93bfe8)); }
+.folder .face { z-index: 0; inset: 0; height: 100%; filter: drop-shadow(0 -1px 3px rgb(var(--shade) / .1)) drop-shadow(0 9px 11px rgb(var(--shade) / .12)); }
+.folder .face .base { fill: color-mix(in srgb, var(--f) 45%, #fff); }
+.folder .card { fill: var(--f); }
+.paper { position: absolute; z-index: -2; left: 14px; right: 14px; top: 26px; height: 60px; border-radius: 7px; background: #fff; box-shadow: 0 -1px 3px rgb(var(--shade) / .12); transform: rotate(-.5deg); }
+.tab-2 .paper, .tab-4 .paper { transform: rotate(.5deg); }
+.lid { padding-top: 38px; }
+.folder .front { padding-top: 38px; }
+@container (max-width: 460px) { .folder .front { padding-top: 32px; } }
+@media (max-width: 760px) { .folder { --rise: 24px; } }
+
+/* on hover the front opens only a little */
+a.folder:is(:hover, :focus-visible, .out) .lid { transform: skewX(1.1deg) scaleY(.98); }
+
+.folder .cut { stroke: #fff; opacity: .5; }
+
+/* No page yet: "Coming soon..." is written on the sheet inside, and the words on the folder step back */
+.sheet-paper { text-align: center; color: #a9b0b4; font: italic 400 clamp(18px, 5.6cqw, 24px)/1 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 0; padding-top: 5.4cqw; }
+.folder.soon :is(h3, .desc, .words) { color: #e0d6b0; color: oklch(from var(--f) .875 .055 h); } /* the folder's own colour, deeper and greyer, as if faintly printed on it */
+.folder.soon .front { padding-bottom: 46px; }
+
+/* ---- Page layers ---- */
+[data-tab] { position: relative; }
+.edge { position: absolute; z-index: 0; left: 0; right: 0; bottom: calc(100% - 26px); height: calc(var(--tab, 60px) + 26px); clip-path: inset(-30px 0 0); pointer-events: none; }
+.edge svg { position: absolute; inset: 0; width: 100%; overflow: visible; }
+.edge .base { fill: var(--sheet); }
+.edge .cut { stroke: #fff; opacity: .55; }
+.edge svg:first-child { transform: translateY(-5px); clip-path: inset(-10px 0 12px); } /* stops short, so no line shows where the drawing ends */
+.edge svg:first-child .base { fill: var(--under, #c6ddf3); }
+.edge svg:first-child .cut { opacity: .3; }
+.edge svg + svg { filter: drop-shadow(0 -2px 5px rgb(var(--shade) / .1)); }
+[data-tab] > .wrap { position: static; }
+[data-tab] h2 { position: absolute; z-index: 1; bottom: 100%; width: max-content; margin: 0 0 8px !important; font-size: 26px; line-height: 1.2; }
+.sheet[data-tab] h2 { color: var(--accent); }
+[data-tab="right"] h2 { right: max(var(--side), calc((100% - 1080px) / 2)); }
+.sheet[data-tab] { padding-top: 84px; }
+.sheet-1[data-tab] { --under: #bcd8f1; scroll-margin-top: 60px; } .sheet-2[data-tab] { --under: #d9e9f8; }
+.site-footer[data-tab] { --under: #a3c8ea; padding: 42px 0 116px; }
+@media (max-width: 760px) { [data-tab] h2 { font-size: 22px; margin-bottom: 7px !important; } }
+
+/* Project pages and About: the same tabs, drawn around the titles that are already there */
+.layer { --under: inherit; }
+/* A project page takes the colour of its project. One colour is written once, in the page's <html style="--key: ...">; everything here is worked out from it:
+   same hue, fixed lightness, so words stay readable whatever colour a new project brings. The menu, the last folder and the yellow and green of the diagrams stay as they are. */
+@supports (color: oklch(from red l c h)) {
+html[style*="--key"] main, section[style*="--key"] {
+  --sky: oklch(from var(--key) .966 min(c * .13, .02) h);
+  --soft: oklch(from var(--key) .93 min(c * .28, .038) h);
+  --blue: oklch(from var(--key) .885 min(c * .45, .062) h);
+  --line: oklch(from var(--key) .89 min(c * .2, .03) h);
+  --wire: oklch(from var(--key) .76 min(c * .75, .11) h);
+  --accent: oklch(from var(--key) .5 min(c, .14) h);
+  --ink: oklch(from var(--key) .34 min(c * .6, .07) h);
+  --mute: oklch(from var(--key) .47 min(c * .35, .04) h);
+  --quiet: oklch(from var(--key) .53 min(c * .3, .035) h);
+  --under: oklch(from var(--key) max(l, .8) min(c * .72, .1) h); /* the sheet behind each tab, softer than the colour itself */
+  color: var(--ink);
+}
+html[style*="--key"] main h1 { color: oklch(from var(--key) .575 min(c * 1.1, .155) h); } /* the one big title carries the most colour */
+:is(html[style*="--key"] main, section[style*="--key"]) :is(h2, h3, h4, dt) { color: oklch(from var(--key) .44 min(c * .8, .1) h); } /* smaller titles: between the big title and the text */
+.brief-head h1 { color: #4a86ba; }
+@media (max-width: 760px) { br.wide { display: none; } }
+}
+.ear::before { display: none; }
+.layer .ear { z-index: 1; padding: 0 !important; margin: 0 0 8px !important; font-size: 26px; line-height: 1.2; }
+.ear-note { left: calc(100% + 86px); top: 1px; bottom: auto; line-height: 20px; color: var(--quiet); } /* the top of its letters meets the top of the title */
+@media (max-width: 760px) {
+  .layer .ear { font-size: 22px; margin-bottom: 7px !important; }
+  .layer .two-col > div + div .ear { margin: 0 0 20px !important; }
+  .ear-note { left: 0; top: calc(100% + 24px); }
+}
+
+/* About timeline: the small folders, same build as the big ones */
+.path .mini { --b: #93bfe8; --shape: path("M0 10Q0 0 10 0H46Q51 0 54 4L57.5 9Q60.5 13 66 13H128Q138 13 138 23V65Q138 74 128 74H10Q0 74 0 64Z"); }
+.path .mini.y { --b: #ecd98f; } .path .mini.p { --b: #f0b4ce; }
+.path .mini::before { content: ""; position: absolute; inset: auto 0 5px; height: 74px; background: var(--b); clip-path: var(--shape); transform: scaleX(-1); }
+.path .mini .tab { display: none; }
+.path .mini .body { height: 74px; border-radius: 0; background: none; filter: drop-shadow(0 -1px 2px rgb(var(--shade) / .12)) drop-shadow(0 4px 6px rgb(var(--shade) / .08)); }
+.path .mini .body::before, .path .mini .body::after { content: ""; position: absolute; inset: 0; clip-path: var(--shape); background: color-mix(in srgb, var(--c) 45%, #fff); }
+.path .mini .body::after { background: var(--c); clip-path: path("M0 12Q0 2 10 2H45Q50 2 53 6L56.5 11Q59.5 15 65 15H128Q138 15 138 25V64Q138 74 128 74H10Q0 74 0 64Z"); }
+
+/* Titles on the tabs speak in the same italic as "Hi, I'm Joy!" */
+[data-tab] h2, .layer .ear { font-style: italic; font-weight: 500; font-size: 30px; line-height: 31px; font-variation-settings: "SOFT" 100, "WONK" 0; }
+.ear-note { font-style: normal; }
+@media (max-width: 760px) {
+  [data-tab] h2, .layer .ear { font-size: 25px; line-height: 27px; }
+  main:has(.brief) .layer .ear { font-size: clamp(19px, 5.8vw, 24px); }
+  .layer .two-col > div + div .ear { font-size: 24px; }
+}
+
+/* ---- Menu bar: lies on top of the page, like the folders ---- */
+.site-header { box-shadow: 0 1px 2px rgb(var(--shade) / .06), 0 6px 18px rgb(var(--shade) / .08); }
+
+/* "More Projects" on Home goes to All Work: the whole tab can be clicked */
+[data-tab] h2 a { display: inline-block; color: inherit; text-decoration: none; transition: transform .3s cubic-bezier(.2, .8, .3, 1); }
+[data-tab] h2 a::before { content: ""; position: absolute; inset: -16px -30px -10px; }
+[data-tab] h2 a:is(:hover, :focus-visible) { transform: scale(1.04); }
+#more .desc { margin-bottom: 0; } /* Home, More Projects: shorter folders, no topics */
+#more .front { padding-bottom: 54px; }

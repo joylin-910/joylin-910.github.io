@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" style="--key: #4f8acb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>40th Caves Roadshow — Joy Lin</title>
+  <meta name="claude:search" content="Case study page for the website of a teacher professional development event in Taiwan's 40th edition. It covers the challenge of organizing three different days of sessions, how the main page, day sub-pages and one-page timetable were planned, and screenshots of the desktop and mobile design and speaker videos.">
+  <link rel="icon" href="../images/icon/star.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="../images/icon/star-32.png?v=2" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../images/icon/star-180.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/deco.css">
+  <link rel="stylesheet" href="../css/folders.css">
+  <link rel="stylesheet" href="../css/motion.css">
+  <script src="../js/moves.js"></script>
+  <link rel="expect" href="#page-end" blocking="render"> <!-- first shown when complete, so nothing flashes -->
+</head>
+<body data-page="work" data-root="../">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="case-head">
+      <div class="wrap">
+        <a class="btn small back" href="../work.html"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5"/></svg>All work</a>
+        <div class="case-top has-scene">
+        <div>
+        <h1>40th Caves Roadshow</h1>
+        <p class="lead">Designing a Responsive Website for a Teacher Professional Development Event</p>
+        </div>
+        <img class="scene" src="../images/roadshow/hero.webp" width="1298" height="1122" alt="The event main page on a laptop, with a session introduction on a phone">
+        </div>
+        <div class="facts">
+          <div>
+            <h2>My Role</h2>
+            <p>Website Structure &amp; UI Design,<br>WordPress Build, Video Editing</p>
+          </div>
+          <div>
+            <h2>Tools Used</h2>
+            <p>WordPress (with basic HTML/CSS),<br>Canva, Illustrator</p>
+          </div>
+          <div>
+            <h2>Target Audience</h2>
+            <p>English teachers in Taiwan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="layer soft">
+      <div class="wrap prose">
+        <h2 class="ear">Overview</h2>
+        <p>The Caves Roadshow is a long-running annual professional development event with a strong presence in Taiwan's English teaching community. In 2025, it reached its 40th edition as one of the organization's most established programs. The event was held in three cities and offered online at the same time, bringing together educators from different regions.</p>
+        <p>Building on my earlier web projects, I took ownership of the event website and also worked on the promotional materials. My focus was to turn the existing key visual into a clear, well-structured, and responsive website.</p>
+        <p>Each in-person session drew about 80–120 educators, with about 100 more online.</p>
+      </div>
+    </section>
+
+    <section class="layer">
+      <div class="wrap two-col">
+        <div>
+          <h2 class="ear">Challenge</h2>
+          <ul>
+            <li>In past years, all three cities shared the same program. This time, each day had its own theme and mostly different speakers and sessions, offered both in person and online. This meant far more information to organize.</li>
+            <li>The site also had to convey the scale and history of a 40th-anniversary event.</li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="ear">Goal</h2>
+          <ul>
+            <li>Help teachers find and compare event information easily</li>
+            <li>Adapt layouts and interactions to desktop and mobile</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer soft">
+      <div class="wrap prose">
+        <h2 class="ear">Process</h2>
+        <h3>Information Architecture</h3>
+        <!-- three points on the left, site map on the right -->
+        <div class="ia-split">
+        <div class="points">
+          <div class="point story" data-lights="story" tabindex="0"><h4>A main page that celebrates 40 editions</h4><p>The main page is promotional, so it opens with the event's story and highlights before the schedule and registration. Testimonials, an annual review, and links to previous event pages invite long-time participants to look back on their years with the event.</p></div>
+          <div class="point days" data-lights="days" tabindex="0"><h4>A sub-page for each day</h4><p>With a different theme each day, every city has its own page for full session details. This keeps the main page light and gives each day its own identity.</p></div>
+          <div class="point time" data-lights="time" tabindex="0"><h4>A full timetable at a glance</h4><p>The main page shows morning sessions one at a time, so I designed a one-page A4 timetable that lists every session across the three days.</p></div>
+        </div>
+        <!-- Site map. The three points beside it light up their part of it (see js/main.js).
+             is-story = 40 editions, is-days = sub-pages, is-time = timetable -->
+        <div class="sitemap" role="group" aria-label="Site map">
+          <p class="sm-bar">Main page</p>
+          <ol class="sm-page">
+          <li class="sm-sec " style="--row:2"><span>Key visual</span></li>
+          <li class="sm-sec is-story" style="--row:3"><span>Storytelling <small>(preface)</small></span></li>
+          <li class="sm-sec is-story" style="--row:4"><span>Overview <small>(highlights)</small></span></li>
+          <li class="sm-sec is-days is-time" style="--row:5"><span>Schedule</span>
+            <div class="sm-out sm-days is-days">
+              <p class="sm-label">Sub-pages</p>
+              <div class="sm-cards">
+                <div class="sm-day"><p><b>Day 1</b>Kaohsiung<br>Mar 15</p></div>
+                <div class="sm-day"><p><b>Day 2</b>Taipei<br>Mar 18</p></div>
+                <div class="sm-day"><p><b>Day 3</b>Taichung<br>Mar 22</p></div>
+                <p class="sm-am">Morning sessions</p><p class="sm-am">Morning sessions</p><p class="sm-am">Morning sessions</p>
+                <p class="sm-pm">Afternoon workshops <small>same on all three days</small></p>
+                <p class="sm-re">Related articles</p><p class="sm-re">Related articles</p><p class="sm-re">Related articles</p>
+              </div>
+            </div>
+            <div class="sm-out sm-table is-time"><span class="sm-sheet" aria-hidden="true"><i></i><i></i><i></i></span><p><b>Full timetable</b>One-page A4</p></div>
+          </li>
+          <li class="sm-sec " style="--row:6"><span>Lineup</span></li>
+          <li class="sm-sec is-story" style="--row:7"><span>Testimonials</span></li>
+          <li class="sm-sec " style="--row:8"><span>Registration <small>(format &amp; pricing)</small></span><p class="sm-out sm-small">Benefits &amp; eligibility</p></li>
+          <li class="sm-sec is-story" style="--row:9"><span>Annual review</span><p class="sm-out sm-small is-story">Previous webpages</p></li>
+          <li class="sm-sec " style="--row:10"><span>Q&amp;A</span></li>
+          <li class="sm-sec " style="--row:11"><span>Notice</span></li>
+          </ol>
+          <span class="sm-frame" aria-hidden="true"></span>
+          <!-- from Schedule: up to the sub-pages, down to the timetable -->
+          <svg class="sm-fork" width="46" height="282" viewBox="0 0 46 282" aria-hidden="true">
+            <path class="sm-wire is-days is-time" d="M0 182H12"/>
+            <path class="sm-wire is-days" d="M12 182q8 0 8-8V108q0-8 8-8H45M40 95l5 5-5 5"/>
+            <path class="sm-wire is-time" d="M12 182q8 0 8 8v45.5q0 8 8 8H45M40 238.5l5 5-5 5"/>
+          </svg>
+          <span class="sm-line to-benefits" aria-hidden="true"></span>
+          <span class="sm-line to-previous is-story" aria-hidden="true"></span>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer">
+      <div class="wrap prose roadshow-final">
+        <h2 class="ear">Final Design</h2>
+
+        <h3>Website</h3>
+        <dl class="credits">
+          <div><dt>My role</dt><dd>Site structure, layout and UI design, WordPress build, part of the copywriting</dd></div>
+          <div><dt>Support</dt><dd>In-house visual designer (key visual)</dd></div>
+        </dl>
+        <!-- The full page on the left glides to the part each point is about and waits there (js/main.js).
+             data-from / data-to = where that part starts and ends on the full page, 0 to 1 -->
+        <div class="tour">
+          <div class="tour-window">
+            <div class="browser"><div class="tour-view"><div class="tour-page"><img src="../images/roadshow/website-full.webp" alt="The full event main page, from the key visual to the footer"><span class="tour-spot" aria-hidden="true"></span></div></div></div>
+            <span class="tour-wire" aria-hidden="true"></span>
+          </div>
+          <div class="tour-points">
+            <!-- from the timetable button in the picture to the timetable -->
+            <svg class="tour-link" aria-hidden="true"><path pathLength="1"/><circle r="4"/><circle r="4"/></svg>
+            <div class="tour-point" data-from="0.1568" data-to="0.2397">
+              <h4>Comparing three cities</h4>
+              <p>The three days are shown side by side on desktop and swipeable on mobile, with morning sessions rotating within each day.</p>
+              <div class="stage duo">
+                <figure class="shot"><img src="../images/roadshow/desktop-schedule.webp" alt="Schedule section on desktop with the three cities side by side" loading="lazy"></figure>
+                <figure class="iphone"><div class="ip-body"><div class="ip-screen"><img src="../images/roadshow/mobile-schedule.webp" alt="Schedule section on mobile showing one city at a time" loading="lazy"></div></div></figure>
+              </div>
+            </div>
+            <div class="tour-point" data-from="0.1568" data-to="0.2397" data-link>
+              <h4>Showing the full program on one page</h4>
+              <p>The A4 timetable covers every session, organized by day, and is linked from the schedule section.</p>
+              <div class="stage">
+                <figure class="sheet-pic"><a class="enlarge" href="../images/roadshow/timetable.jpg"><img src="../images/roadshow/timetable.jpg" alt="One-page timetable: three color-coded columns for Kaohsiung, Taipei and Taichung, each with its own theme and five morning sessions, followed by three shared workshops" loading="lazy"></a><figcaption>Select to enlarge</figcaption></figure>
+              </div>
+            </div>
+            <div class="tour-point" data-from="0.4605" data-to="0.5576">
+              <h4>Comparing registration plans</h4>
+              <p>Three plans appear as cards next to each other, with the anniversary gift and scholarship offer below.</p>
+              <div class="stage">
+                <figure class="shot tall"><img src="../images/roadshow/pricing.webp" alt="Three registration plans shown as cards side by side" loading="lazy"></figure>
+              </div>
+            </div>
+            <div class="tour-point" data-from="0.6704" data-to="0.7340">
+              <h4>Keeping venue details light</h4>
+              <p>A Google Maps link appears when hovering over each venue photo.</p>
+              <div class="stage">
+                <figure class="shot"><img src="../images/roadshow/venues.webp" alt="Venue cards for the three cities with photos and dates" loading="lazy"></figure>
+              </div>
+            </div>
+            <div class="tour-point" data-from="0.8088" data-to="0.8557">
+              <h4>Reducing visual clutter</h4>
+              <p>The FAQ uses an accordion.</p>
+              <div class="stage">
+                <figure class="shot"><img src="../images/roadshow/faq.webp" alt="FAQ section with collapsed accordion items" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="decision">
+          <h4>Focusing on key information on mobile</h4>
+          <p>Speaker bios and full descriptions sit behind a "Full introduction" button.</p>
+          <div class="stage last">
+          <figure class="w680"><div class="browser"><img src="../images/roadshow/subpage-desktop.webp" alt="Workshop sub-page on desktop with the speaker bio and session outline" loading="lazy"></div><figcaption>Desktop</figcaption></figure>
+          <div class="tap">
+            <figure class="iphone"><div class="ip-body"><div class="ip-screen"><img src="../images/roadshow/subpage-mobile.webp" alt="Mobile sub-page: title, speaker name, and three key points, with a Full introduction button below" loading="lazy"></div></div><figcaption>Mobile</figcaption></figure>
+            <span class="tap-line" aria-hidden="true"></span>
+            <!-- the opened page is taller than the screen, so it scrolls inside the phone; data-start is where it opens -->
+            <figure class="iphone"><div class="ip-body"><div class="ip-screen"><div class="ip-scroll" data-start="0.302" tabindex="0" role="group" aria-label="Opened mobile sub-page, scrollable"><img src="../images/roadshow/subpage-mobile-open.webp" alt="The same page after selecting Full introduction: the session description and the speaker bio appear below the key points" loading="lazy"></div></div></div><figcaption>After selecting "Full introduction" (scroll to see more)</figcaption></figure>
+          </div>
+          </div>
+        </div>
+
+        <h3>Short-form Videos</h3>
+        <dl class="credits"><div><dt>My role</dt><dd>Video editing</dd></div></dl>
+        <p>Invited speakers recorded short introductions, which I edited into promotional videos. I also edited Stories for the event, for about 10 videos in total.</p>
+        <div class="phones">
+          <figure class="iphone"><div class="ip-body"><div class="ip-screen"><img src="../images/roadshow/video-1.webp" alt="Cover of a speaker video" loading="lazy"></div></div><figcaption>Navigating Your Teaching Journey Anew with A &amp; I</figcaption></figure>
+          <figure class="iphone"><div class="ip-body"><div class="ip-screen"><img src="../images/roadshow/video-2.webp" alt="Cover of a speaker video" loading="lazy"></div></div><figcaption>Grow a Motivational Classroom with Positive Focus</figcaption></figure>
+          <figure class="iphone"><div class="ip-body"><div class="ip-screen"><img src="../images/roadshow/video-3.webp" alt="Cover of a speaker video" loading="lazy"></div></div><figcaption>Bringing English Learning to Life Through Drama</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="layer">
+      <div class="wrap prose">
+        <h2 class="ear">Reflection</h2>
+        <ul class="reflect">
+          <li>This project gave me room to explore more layouts and interactions than my earlier websites, so that each section had its own character.</li>
+          <li>Going forward, I want to focus more on how easily people can find what they need, especially by presenting key details such as registration and pricing more clearly.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="../js/main.js"></script>
+  <script src="../js/lenis.min.js"></script>
+  <script src="../js/motion.js"></script>
+  <i id="page-end" hidden></i>
+</body>
+</html>
