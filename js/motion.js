@@ -7,7 +7,7 @@
   // lerp: how much of the remaining way is covered in each frame. Lower is softer, higher follows the hand more closely.
   if (window.Lenis && mouse && !calm) new Lenis({
     autoRaf: true, lerp: 0.11, anchors: true,
-    prevent: (n) => n.matches?.("dialog, .ip-scroll") || (n.matches?.(".tour-view") && getComputedStyle(n).overflowY === "auto"), // these scroll by themselves
+    prevent: (n) => n.matches?.("dialog") || (n.scrollHeight > n.clientHeight + 1 && n !== document.body && n !== document.documentElement && /auto|scroll/.test(getComputedStyle(n).overflowY)), // whatever scrolls by itself: the laptop, the phone, the long page on Roadshow
   });
 
   // ---- Each star is drawn towards the mouse from where it hangs, so with the mouse in the middle they lean in from both sides ----
@@ -185,8 +185,8 @@
 
   // What lies under a tab, in pieces: everything beside the title. The title itself moves with its tab.
   // Groups of pictures come one by one, and a box taller than most of the screen is taken apart, so that words further down also move when you get to them. Parts that react to the scroll or the mouse stay whole.
-  const GROUPS = ".vol, .vol-two, .vol-slides, .vol-posters, .off, .brief, .brief-text, .look, .look-steps, .look-steps > li, .tour, .tour-points, .tour-point, .rows, .goals, .gaps";
-  const WHOLE = ".tap, .sitemap, .side, figure, ul, ol, dl, table, svg, img, video, p, a, h2, h3, h4";
+  const GROUPS = ".vol, .vol-two, .vol-slides, .vol-posters, .off, .brief, .brief-text, .look, .look-steps, .look-steps > li, .tour, .tour-points, .tour-point, .rows, .goals, .gaps, .shots, .shots > *, .beside, .beside > div";
+  const WHOLE = ".tap, .book, .sitemap, .side, figure, ul, ol, dl, table, svg, img, video, p, a, h2, h3, h4";
   const tall = (el) => !el.matches(WHOLE) && el.children.length && el.offsetHeight > 480 && ![...el.querySelectorAll("*")].some((n) => getComputedStyle(n).position === "sticky");
   const pieces = (box) => [...box.children].flatMap((el) => el.matches(".ear, .edge, .tour-link, .tour-wire") ? [] : el.querySelector(".ear") || el.matches(GROUPS) || tall(el) ? pieces(el) : [el]);
   const bits = [...document.querySelectorAll(".contact-links > *, .sheet .btn, .belief h2, .belief blockquote, .filter-hint, .filters"), ...[...document.querySelectorAll(".layer:has(.ear), .phase")].flatMap(pieces)];

@@ -101,7 +101,7 @@ main:has(.case-head) { --read: 860px; }
   main:has(.case-head) > .layer > .wrap, main:has(.case-head) > .phases,
   body:has(.case-head) .site-footer .wrap { max-width: calc(var(--read, 860px) + 2 * var(--side)); }
   /* pictures that need the room may run past the text on both sides */
-  .prose > :is(.tour, .merge) { --wide: min(var(--upto, 1080px), 100vw - 2 * var(--side)); width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); }
+  .prose > .merge { --wide: min(var(--upto, 1080px), 100vw - 2 * var(--side)); width: var(--wide); margin-inline: calc((100% - var(--wide)) / 2); }
   .prose > .merge { --upto: 860px; }
   /* the phase line stands in the empty space on the left, under the name in the header, so the content gets the room */
   .phases { padding-left: calc(var(--side) - min(110px, max(0px, (100vw - 860px) / 2 - var(--side)))); }

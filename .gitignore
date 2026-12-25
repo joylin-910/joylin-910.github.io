@@ -6,3 +6,9 @@ skills-lock.json
 .DS_Store
 # 網頁沒有用到的原圖
 images/about/joy.webp
+# 攝影原檔（網頁用的是 images/photography 裡壓縮過的）
+images/*_n.jpg
+images/百年街廓*
+# 影片原檔（網頁用的是壓縮過的）
+images/*.mp4
+images/photography/show-[1-8].webp

@@ -1,0 +1,3 @@
+# Search engines leave the resume unread. The pages say noindex themselves, so they must stay readable here.
+User-agent: *
+Disallow: /Joy-Lin-Resume.pdf

@@ -4,7 +4,7 @@
 // color: the folder: blue, yellow, mint or pink.
 // pop: the real things that pop out of the folder, back to front (leave out for two plain sheets).
 //   src: picture with a see-through background.  at: [left %, top %, width %, turn in degrees] inside the space above the folder.
-//   fold: a flat picture of a trifold, which unfolds (shape = width / height).  envelope: three layers of an envelope, the cards slide out.
+//   fold: a flat picture of a trifold, which unfolds (shape = width / height).  spread: the same for two open pages.  envelope: three layers of an envelope, the cards slide out.
 const PROJECTS = [
   {
     title: "Caves BRAVO English Expo",
@@ -53,7 +53,7 @@ const PROJECTS = [
     featured: true
   },
   {
-    title: "40th Caves Roadshow",
+    title: "2025 Caves Roadshow",
     color: "blue",
     meta: "Web design · Information architecture · 2025",
     workMeta: "Featured · 2025",
@@ -62,12 +62,12 @@ const PROJECTS = [
     tags: ["#UX/WebDesign", "#MultimediaDesign"],
     url: "projects/roadshow.html",
     pop: [
-      { src: "images/roadshow/pop-laptop.webp", at: [15, 0, 66, -2] },
-      { src: "images/roadshow/pop-phone.webp", at: [57, 43, 16, 7] }
+      { src: "images/roadshow/pop-laptop.webp", at: [19, 0, 66, -2] },
+      { src: "images/roadshow/pop-phone.webp", at: [62, 43, 16, 7] }
     ],
     featured: true
   },
-  // These four share one page; the part after # is the heading the folder opens at.
+  // These four, and Photography & Layout further down, share one page; the part after # is the heading the folder opens at.
   {
     title: "Lunching M&Ms",
     color: "pink",
@@ -116,6 +116,17 @@ const PROJECTS = [
       { src: "images/volunteer/pop-mural.webp", at: [11, 0, 41, -4] }
     ],
     more: true
+  },
+  {
+    title: "Photography & Layout",
+    color: "mint",
+    short: "A collection of my other visual work.",
+    tags: ["#MultimediaDesign"],
+    url: "projects/campaigns.html#photography",
+    pop: [
+      { spread: "images/photography/pop-spread.webp", shape: 1200 / 851, at: [7, 10, 64, -4] },
+      { src: "images/photography/pop-photo.webp", at: [51, 46, 42, 6] }
+    ]
   },
   {
     title: "Navigating Your Own Art Adventure",

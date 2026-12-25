@@ -15,13 +15,16 @@
   const EMAIL = "chihyiii910@gmail.com";
   const LINKEDIN = "https://www.linkedin.com/in/joyyy11999";
 
+  // The home page. Online the short address is used, without index.html; opened from a folder it needs the file name.
+  const HOME = location.hostname.endsWith("github.io") ? "./" : "index.html";
+
   // ---- Header ----
   const header = document.getElementById("site-header");
   if (header) {
-    const links = [["index.html", "Home", "home"], ["work.html", "Work", "work"], ["about.html", "About", "about"]];
+    const links = [[HOME, "Home", "home"], ["work.html", "Work", "work"], ["about.html", "About", "about"]];
     header.className = "site-header";
     header.innerHTML = `<div class="wrap">
-      <a class="logo" href="${root}index.html">Joy Lin</a>
+      <a class="logo" href="${root}${HOME}">Joy Lin</a>
       <nav aria-label="Main">${links.map(([href, label, key]) =>
         `<a href="${root}${href}"${key === page ? ' aria-current="page"' : ""}>${label}</a>`).join("")}<a class="nav-icon" href="${LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)">${ICONS.linkedin}</a></nav>
     </div>`;
@@ -37,7 +40,7 @@
 
   // ---- Back button on project pages: returns to the page the visitor came from ----
   // Home, Work and About note down their address and how far they were scrolled. Coming from anywhere else, it goes to All work, as written in the HTML.
-  const LISTS = { home: ["index.html", "Home"], work: ["work.html", "All work"], about: ["about.html", "About"] };
+  const LISTS = { home: [HOME, "Home"], work: ["work.html", "All work"], about: ["about.html", "About"] };
   const store = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} } };
   const back = document.querySelector(".btn.back");
   if (back) {
@@ -64,7 +67,7 @@
       <p class="contact-links">
         <span class="mail"><a href="mailto:${EMAIL}">${ICONS.mail}${EMAIL}</a><button type="button" class="copy" aria-label="Copy email address" title="Copy">${ICONS.copy}</button><span class="copied" role="status"></span></span>
         <a href="${LINKEDIN}" target="_blank" rel="noopener">${ICONS.linkedin}LinkedIn</a>
-        <span class="item">${ICONS.page}Resume (PDF)</span>
+        <a href="${root}Joy-Lin-Resume.pdf" target="_blank" rel="noopener">${ICONS.page}View my resume</a>
       </p>
     </div>`;
     // copy the address; "Copied!" shows beside the button for 1.5 seconds
@@ -94,8 +97,8 @@
   const place = ([left, top, width, turn], i) => `left:${left}%;top:${top}%;width:${width}%;--turn:${turn}deg;--i:${i}`;
   const folder = (p, desc, spot = PROJECTS.indexOf(p), short = false) => { // short: without the topics at the bottom
     const pic = (src, cls = "") => `<img${cls && ` class="${cls}"`} src="${root}${esc(src)}" alt="" loading="lazy">`;
-    const thing = (t) => t.fold
-      ? `<i class="fold" style="aspect-ratio:${t.shape};--pic:url(${new URL(root + t.fold, location.href).href})"><i class="leaf l"></i><i class="leaf m"></i><i class="leaf r"></i></i>`
+    const thing = (t) => t.fold || t.spread
+      ? `<i class="fold${t.spread ? " two" : ""}" style="aspect-ratio:${t.shape};--pic:url(${new URL(root + (t.fold || t.spread), location.href).href})"><i class="leaf l"></i>${t.fold ? '<i class="leaf m"></i>' : ""}<i class="leaf r"></i></i>`
       : t.envelope ? pic(t.envelope + "-back.webp") + pic(t.envelope + "-cards.webp", "cards") + pic(t.envelope + "-front.webp") : pic(t.src);
     const things = p.pop
       ? p.pop.map((t, i) => `<i class="thing" style="${place(t.at, i)}">${thing(t)}</i>`)
@@ -304,12 +307,13 @@
   });
 
   // ---- Enlarge a picture: add class="enlarge" to a link around it ----
-  // Closes with the button, the Esc key, or a click on the dark background.
+  // The whole picture fills the screen as far as it can. A click anywhere, Enter, the space bar or Esc closes it.
   const enlargeLinks = document.querySelectorAll("a.enlarge");
   if (enlargeLinks.length && window.HTMLDialogElement) {
     const box = document.createElement("dialog");
     box.className = "lightbox";
-    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Close">&times;</button><img alt="">';
+    box.tabIndex = -1; box.setAttribute("aria-label", "Enlarged picture. Press Escape to close.");
+    box.innerHTML = '<img alt="">';
     document.body.append(box);
     const big = box.querySelector("img");
     enlargeLinks.forEach((a) => a.addEventListener("click", (e) => {
@@ -320,15 +324,17 @@
       const small = a.querySelector("img") || a.closest("figure").querySelector("img");
       big.src = a.href;
       big.alt = small.alt;
-      big.width = small.naturalWidth * (both ? 2 : 1);
-      big.height = small.naturalHeight;
-      box.classList.toggle("both", both);
-      box.classList.toggle("fit", a.classList.contains("fit")); // the whole picture at once, on white
-      box.classList.toggle("wide", a.classList.contains("wide")); // a page full of small text: shown large, scrolls inside the box
+      if (small.naturalWidth) big.style.setProperty("--ratio", small.naturalWidth * (both ? 2 : 1) / small.naturalHeight); // until the large one has loaded
+      box.classList.toggle("fit", a.classList.contains("fit")); // on white
       box.showModal();
-      box.scrollTo(0, 0);
+      box.focus();
     }));
-    box.addEventListener("click", (e) => { if (e.target !== big) box.close(); });
+    big.addEventListener("load", () => big.style.setProperty("--ratio", big.naturalWidth / big.naturalHeight));
+    box.addEventListener("click", () => box.close());
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); box.close(); } else if (/^(Arrow|Page|Home|End)/.test(e.key)) e.preventDefault(); });
+    // the page behind stays where it is; two fingers still zoom on a phone
+    box.addEventListener("wheel", (e) => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
+    box.addEventListener("touchmove", (e) => { if (e.touches.length < 2 && !(window.visualViewport?.scale > 1)) e.preventDefault(); }, { passive: false });
   }
 
   // ---- Site map: a point and its part of the map light up together, whichever one is pointed at ----
@@ -433,7 +439,7 @@
 
     let queued = false;
     addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; look(); }); } }, { passive: true });
-    new ResizeObserver(() => { join(); if (wide.matches && now) { tour.classList.remove("still"); go(now); } else look(); }).observe(list);
+    const sizes = new ResizeObserver(() => { join(); if (wide.matches && now) { tour.classList.remove("still"); go(now); } else look(); }); [list, page, view].forEach((el) => sizes.observe(el)); // also when the long picture arrives late: before that its parts cannot be found
     look();
   }
 
@@ -488,5 +494,30 @@
     addEventListener("resize", wake);
     addEventListener("load", wake);
     wake();
+  }
+}
+
+/* A Facebook video in a phone: until it is played there is only our own cover, so the page loads nothing from Facebook. */
+document.querySelectorAll(".clip[data-fb]").forEach((clip) => {
+  const cover = [...clip.childNodes];
+  clip.querySelector("button").addEventListener("click", () => {
+    document.querySelectorAll("video").forEach((v) => v.pause());
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.facebook.com/plugins/video.php?" + new URLSearchParams({ href: clip.dataset.fb, show_text: "false", width: 267, height: 476, t: 0 }); // no autoplay: Facebook would start it without sound
+    frame.title = clip.dataset.title;
+    frame.allow = "autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    clip.replaceChildren(frame);
+    frame.focus();
+  });
+  document.addEventListener("play", () => clip.replaceChildren(...cover), true); // another video starts: this one stops and shows its cover again
+});
+
+/* No line ends with a lone "I" or "a": the space after it does not break, so the word moves to the next line together with the one that follows. */
+{
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, (n) => n.parentElement.closest("script, style, svg, pre") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT);
+  while (walk.nextNode()) {
+    const text = walk.currentNode.data, kept = text.replace(/(^|[\s("“‘])([IAa])\s+(?=\S)/g, "$1$2\u00a0");
+    if (kept !== text) walk.currentNode.data = kept;
   }
 }

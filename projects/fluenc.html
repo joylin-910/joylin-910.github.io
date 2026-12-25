@@ -6,6 +6,16 @@
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <title>FLUENC — Joy Lin</title>
   <meta name="claude:search" content="Case study page for FLUENC, an AI speaking-practice platform for young English learners. It covers the challenge of reaching teachers and institute managers with one message, their pain points matched with product strengths, the connected cycle that joins both sides, and the finished brochure (with a note for each page), website and Reels.">
+  <!-- The card shown when the address is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLUENC — Joy Lin">
+  <meta property="og:description" content="Portfolio of Joy (Chih-Yi) Lin, a learning experience design graduate student at the University of Michigan.">
+  <meta property="og:url" content="https://joylin-910.github.io/projects/fluenc.html">
+  <meta property="og:image" content="https://joylin-910.github.io/images/preview.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Hi, I'm Joy! I design learning experiences that make useful information approachable and fun!">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../images/icon/star.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="../images/icon/star-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../images/icon/star-180.png?v=2">
@@ -221,14 +231,13 @@
           </figure>
         </div>
 
-        <h3>Short-form Video</h3>
-        <dl class="credits"><div><dt>My role</dt><dd>Video editing</dd></div></dl>
-        <div class="text-pic">
+        <div class="beside">
           <div>
+            <h3>Short-form Video</h3>
+            <dl class="credits"><div><dt>My role</dt><dd>Video editing</dd></div></dl>
             <p>Reels promoting the online information session.</p>
           </div>
-          <!-- Still cover for now; may become a moving image later. -->
-          <figure class="iphone"><div class="ip-body"><div class="ip-screen"><img src="../images/fluenc/reel-cover.jpg" alt="Cover of a Reel inviting teachers to the FLUENC online information session" loading="lazy"></div></div></figure>
+          <figure class="iphone"><div class="ip-body"><div class="ip-screen"><div class="clip" style="--soft: var(--under); --play: #fff"><video src="../images/fluenc/reel.mp4" poster="../images/fluenc/reel.webp" width="576" height="1024" preload="none" playsinline></video><button type="button" aria-label="Play the Reel inviting teachers to the FLUENC online information session" onclick="document.querySelectorAll('video').forEach((o)=>o.pause());const v=this.previousElementSibling;v.controls=true;v.play();v.focus();this.remove()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div></div></div></figure>
         </div>
       </div>
     </section>
