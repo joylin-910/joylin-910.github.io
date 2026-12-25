@@ -55,6 +55,9 @@
 /* small things: the button, the contact lines */
 .wait.bit { opacity: 0; transform: translateY(28px); }
 .go.bit { transition: opacity .55s var(--d), transform .8s cubic-bezier(.22, .8, .25, 1) var(--d); }
+/* Video Editing: the phones come up one after another, a little past the end point and back; after that they stay still, because videos play in them */
+.four > .wait.bit { transform: translateY(90px) rotate(5deg); }
+.four > .go.bit { transition: opacity .3s var(--d), transform .75s cubic-bezier(.3, 1.45, .5, 1) var(--d); }
 .wait.bit.flat { transform: none; } /* only fades: a line is measured to this part, so it must not move */
 
 /* smooth scrolling: js/lenis.min.js does it, so the browser's own must step back */

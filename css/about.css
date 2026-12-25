@@ -15,7 +15,7 @@
 [data-page="about"] .hero { padding-bottom: 104px; }
 .belief { padding: 0 0 150px; text-align: center; }
 .belief h2 { margin: 0; font: 400 15px/1.5 var(--sans); color: #93a8b8; }
-.belief h2::before { content: "–\a0\a0" / ""; } .belief h2::after { content: "\a0\a0–" / ""; }
+.belief h2::before { content: "–\a0\a0"; } .belief h2::after { content: "\a0\a0–"; }
 .belief blockquote { position: relative; margin: 0; padding: 14px 96px 22px; }
 .belief p { margin: 0 auto; max-width: none; font: italic 400 38px/1.3 var(--serif); color: var(--denim); text-wrap: balance; font-variation-settings: "SOFT" 100, "WONK" 0; }
 @media (min-width: 761px) { .belief p span { display: block; } } /* a shorter line, then a longer one */

@@ -67,7 +67,7 @@ const PROJECTS = [
     ],
     featured: true
   },
-  // These four, and Photography & Layout further down, share one page; the part after # is the heading the folder opens at.
+  // These four, and Video Editing and Photography & Layout further down, share one page; the part after # is the heading the folder opens at.
   {
     title: "Lunching M&Ms",
     color: "pink",
@@ -118,15 +118,28 @@ const PROJECTS = [
     more: true
   },
   {
+    title: "Video Editing",
+    color: "yellow",
+    short: "A collection of short videos.",
+    tags: ["#MultimediaDesign"],
+    url: "projects/campaigns.html#video",
+    pop: [
+      { src: "images/roadshow/pop-video-b.webp", at: [48, 9, 27, 5], lean: 10 },
+      { src: "images/fluenc/pop-video.webp", at: [24, 15, 27, -3], lean: -8 }
+    ],
+    more: true
+  },
+  {
     title: "Photography & Layout",
-    color: "mint",
+    color: "blue",
     short: "A collection of my other visual work.",
     tags: ["#MultimediaDesign"],
     url: "projects/campaigns.html#photography",
     pop: [
       { spread: "images/photography/pop-spread.webp", shape: 1200 / 851, at: [7, 10, 64, -4] },
       { src: "images/photography/pop-photo.webp", at: [51, 46, 42, 6] }
-    ]
+    ],
+    more: true
   },
   {
     title: "Navigating Your Own Art Adventure",

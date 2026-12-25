@@ -101,7 +101,7 @@
       ? `<i class="fold${t.spread ? " two" : ""}" style="aspect-ratio:${t.shape};--pic:url(${new URL(root + (t.fold || t.spread), location.href).href})"><i class="leaf l"></i>${t.fold ? '<i class="leaf m"></i>' : ""}<i class="leaf r"></i></i>`
       : t.envelope ? pic(t.envelope + "-back.webp") + pic(t.envelope + "-cards.webp", "cards") + pic(t.envelope + "-front.webp") : pic(t.src);
     const things = p.pop
-      ? p.pop.map((t, i) => `<i class="thing" style="${place(t.at, i)}">${thing(t)}</i>`)
+      ? p.pop.map((t, i) => `<i class="thing" style="${place(t.at, i)}${t.lean ? `;--lean:${t.lean}deg` : ""}">${thing(t)}</i>`)
       : SHEETS[PROJECTS.indexOf(p) % 2].map((at, i) => `<i class="thing sheet-paper" style="${place(at, i)}">${i ? "Coming soon..." : ""}</i>`);
     const inner = `<div class="things"${p.url ? ' aria-hidden="true"' : ""}>${things.join("")}</div>
       <div class="pocket"><svg class="back" aria-hidden="true"></svg><i class="paper"></i><svg class="back near" aria-hidden="true"></svg><div class="lid"><svg class="face" aria-hidden="true"></svg>
@@ -185,8 +185,44 @@
   // ---- Home: more ----
   const moreEl = document.getElementById("more");
   if (moreEl && typeof PROJECTS !== "undefined") {
-    moreEl.innerHTML = PROJECTS.filter((p) => p.more).map((p, i) => folder(p, p.short, i, true)).join("");
+    moreEl.innerHTML = `<div class="belt">${PROJECTS.filter((p) => p.more).map((p, i) => folder(p, p.short, i, true)).join("")}</div>`;
     watch(moreEl);
+    // Three folders at a time (two or one on small screens). The arrows move the row by one; it goes round without an end: the folder that leaves on one side joins on the other.
+    const row = moreEl.firstElementChild, arrow = (label, d) => `<button type="button" aria-label="${label}"><svg viewBox="0 0 18 12" aria-hidden="true"><path d="${d}"/></svg></button>`;
+    moreEl.insertAdjacentHTML("afterend", `<div class="turns">${arrow("Previous project", "M16 6H2M6.500 1.500 2 6l4.500 4.500")}${arrow("Next project", "M2 6h14M11.500 1.500 16 6l-4.500 4.500")}</div>`);
+    const shown = () => Math.round(moreEl.clientWidth / step()), step = () => row.children[1].offsetLeft - row.children[0].offsetLeft;
+    const rest = () => [...row.children].forEach((f, i) => { f.inert = i >= shown(); }); // the ones out of sight cannot be reached with the keyboard
+    let slide = null, settle = () => {};
+    const go = (way) => {
+      settle(); // a quick second click: the first move is done at once
+      row.querySelectorAll(".wait").forEach((f) => f.classList.remove("wait")); // they slide in, so they do not have to appear as well
+      const by = step();
+      if (way < 0) row.prepend(row.lastElementChild);
+      rest();
+      const at = way > 0 ? [0, -by] : [-by, 0];
+      slide = row.animate(at.map((x) => ({ transform: `translateX(${x}px)` })), { duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 620, easing: "cubic-bezier(.3, .75, .25, 1)", fill: "forwards" });
+      settle = () => { settle = () => {}; slide.onfinish = null; if (way > 0) row.append(row.firstElementChild); slide.cancel(); rest(); };
+      slide.onfinish = () => settle();
+    };
+    const [prev, next] = moreEl.nextElementSibling.children;
+    prev.addEventListener("click", () => go(-1)); next.addEventListener("click", () => go(1));
+    let x0 = null, y0 = 0; // on a phone: swipe
+    moreEl.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    moreEl.addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1); });
+    addEventListener("resize", rest); rest();
+    // By itself it moves on every 3 seconds, but not while someone is looking closer (mouse, keyboard or finger on it), while it is out of sight, or with less motion switched on.
+    const area = moreEl.parentElement;
+    let seen = false, held = false, last = performance.now();
+    const touch = () => { last = performance.now(); };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; touch(); }, { threshold: 0.6 }).observe(moreEl);
+    area.addEventListener("click", touch);
+    area.addEventListener("touchstart", () => { held = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach((n) => area.addEventListener(n, () => { held = false; touch(); }));
+    area.addEventListener("pointerleave", touch); area.addEventListener("focusout", touch);
+    setInterval(() => {
+      if (!seen || held || document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches || area.matches(":has(:focus-visible)") || (matchMedia("(hover: hover)").matches && area.matches(":hover"))) return touch();
+      if (performance.now() - last >= 3000) { touch(); go(1); }
+    }, 200);
   }
 
   // ---- Work: filter + grid ----

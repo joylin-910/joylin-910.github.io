@@ -185,7 +185,7 @@
 
   // What lies under a tab, in pieces: everything beside the title. The title itself moves with its tab.
   // Groups of pictures come one by one, and a box taller than most of the screen is taken apart, so that words further down also move when you get to them. Parts that react to the scroll or the mouse stay whole.
-  const GROUPS = ".vol, .vol-two, .vol-slides, .vol-posters, .off, .brief, .brief-text, .look, .look-steps, .look-steps > li, .tour, .tour-points, .tour-point, .rows, .goals, .gaps, .shots, .shots > *, .beside, .beside > div";
+  const GROUPS = ".vol, .vol-two, .vol-slides, .vol-posters, .off, .brief, .brief-text, .look, .look-steps, .look-steps > li, .tour, .tour-points, .tour-point, .rows, .goals, .gaps, .shots, .shots > *, .beside, .beside > div, .phones.four";
   const WHOLE = ".tap, .book, .sitemap, .side, figure, ul, ol, dl, table, svg, img, video, p, a, h2, h3, h4";
   const tall = (el) => !el.matches(WHOLE) && el.children.length && el.offsetHeight > 480 && ![...el.querySelectorAll("*")].some((n) => getComputedStyle(n).position === "sticky");
   const pieces = (box) => [...box.children].flatMap((el) => el.matches(".ear, .edge, .tour-link, .tour-wire") ? [] : el.querySelector(".ear") || el.matches(GROUPS) || tall(el) ? pieces(el) : [el]);

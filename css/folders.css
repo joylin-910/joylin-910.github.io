@@ -106,3 +106,5 @@ html[style*="--key"] main h1 { color: oklch(from var(--key) .575 min(c * 1.1, .1
 [data-tab] h2 a:is(:hover, :focus-visible) { transform: scale(1.04); }
 #more .desc { margin-bottom: 0; } /* Home, More Projects: shorter folders, no topics */
 #more .front { padding-bottom: 54px; }
+
+.layer[id] { scroll-margin-top: calc(var(--tab, 60px) + 4px); } /* a link to a part stops above its tab, not under the menu */
